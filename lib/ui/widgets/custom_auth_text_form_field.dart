@@ -19,12 +19,14 @@ class CustomAuthTextFormField extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(text),
+        Text(title),
         const SizedBox(height: smallGap),
         TextFormField(
+          onChanged: onChanged,
           obscureText: obscureText,
           decoration: InputDecoration(
-            hintText: "Enter $text",
+            hintText: "Enter $title",
+            errorText: errorText.isEmpty ? null : errorText,
             enabledBorder: OutlineInputBorder(
               // 3. 기본 TextFormField 디자인
               borderRadius: BorderRadius.circular(20),
